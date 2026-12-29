@@ -32,6 +32,7 @@ jobs:
           - ruby-3.3
           - ruby-3.4
           - ruby-3.5-4.0
+          - ruby-4.1
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
@@ -65,8 +66,8 @@ jobs:
             tag: ruby-0.x-2.4
           - target: ruby-2.5-3.1
             tag: ruby-2.5-3.1
-          - target: ruby-3.2-4.0
-            tag: ruby-3.2-4.0
+          - target: ruby-3.2-4.1
+            tag: ruby-3.2-4.1
     steps:
       - name: Remove unnecessary files to release disk space
         run: |
