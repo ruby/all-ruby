@@ -45,19 +45,21 @@ COPY --from=docker.io/rubylang/all-ruby:ruby-3.0 /all-ruby/bin/ /all-ruby/bin/
 COPY --from=docker.io/rubylang/all-ruby:ruby-3.1 /all-ruby/bin/ /all-ruby/bin/
 
 # =============================================================================
-# Merge: ruby-3.2 through ruby-3.5-4.0
+# Merge: ruby-3.2 through ruby-4.1
 # =============================================================================
-FROM ${os}:${version}${variant} AS ruby-3.2-4.0
+FROM ${os}:${version}${variant} AS ruby-3.2-4.1
 
 COPY --from=docker.io/rubylang/all-ruby:ruby-3.2 /build-all-ruby/ /build-all-ruby/
 COPY --from=docker.io/rubylang/all-ruby:ruby-3.3 /build-all-ruby/ /build-all-ruby/
 COPY --from=docker.io/rubylang/all-ruby:ruby-3.4 /build-all-ruby/ /build-all-ruby/
 COPY --from=docker.io/rubylang/all-ruby:ruby-3.5-4.0 /build-all-ruby/ /build-all-ruby/
+COPY --from=docker.io/rubylang/all-ruby:ruby-4.1 /build-all-ruby/ /build-all-ruby/
 
 COPY --from=docker.io/rubylang/all-ruby:ruby-3.2 /all-ruby/bin/ /all-ruby/bin/
 COPY --from=docker.io/rubylang/all-ruby:ruby-3.3 /all-ruby/bin/ /all-ruby/bin/
 COPY --from=docker.io/rubylang/all-ruby:ruby-3.4 /all-ruby/bin/ /all-ruby/bin/
 COPY --from=docker.io/rubylang/all-ruby:ruby-3.5-4.0 /all-ruby/bin/ /all-ruby/bin/
+COPY --from=docker.io/rubylang/all-ruby:ruby-4.1 /all-ruby/bin/ /all-ruby/bin/
 
 # =============================================================================
 # Dedup: Combine merged images and deduplicate with rdfind
@@ -69,7 +71,7 @@ RUN apt-get update && apt-get install -y rdfind && rm -rf /var/lib/apt/lists/*
 
 COPY --from=docker.io/rubylang/all-ruby:ruby-0.x-2.4 /build-all-ruby/ /build-all-ruby/
 COPY --from=docker.io/rubylang/all-ruby:ruby-2.5-3.1 /build-all-ruby/ /build-all-ruby/
-COPY --from=docker.io/rubylang/all-ruby:ruby-3.2-4.0 /build-all-ruby/ /build-all-ruby/
+COPY --from=docker.io/rubylang/all-ruby:ruby-3.2-4.1 /build-all-ruby/ /build-all-ruby/
 
 RUN rdfind -makehardlinks true -makeresultsfile false /build-all-ruby
 
@@ -111,7 +113,7 @@ RUN dpkg --add-architecture i386 \
 COPY --from=dedup /build-all-ruby/ /build-all-ruby/
 COPY --from=docker.io/rubylang/all-ruby:ruby-0.x-2.4 /all-ruby/ /all-ruby/
 COPY --from=docker.io/rubylang/all-ruby:ruby-2.5-3.1 /all-ruby/bin/ /all-ruby/bin/
-COPY --from=docker.io/rubylang/all-ruby:ruby-3.2-4.0 /all-ruby/bin/ /all-ruby/bin/
+COPY --from=docker.io/rubylang/all-ruby:ruby-3.2-4.1 /all-ruby/bin/ /all-ruby/bin/
 
 # for Ruby 2.4-3.0 (built on bullseye, need libssl1.1/libcrypto1.1)
 COPY --from=docker.io/rubylang/all-ruby:ruby-3.0 /usr/lib/x86_64-linux-gnu/libssl.so.1.1 /usr/lib/x86_64-linux-gnu/libssl.so.1.1
